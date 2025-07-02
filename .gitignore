@@ -3,7 +3,7 @@
 test/
 key/
 .env
-
 build/
 dist/
 YT_music_saver.spec
+YT_download/download/*
