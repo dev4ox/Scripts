@@ -7,17 +7,26 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfbase import pdfmetrics
 from openpyxl import load_workbook
 
+BASE_DIR = Path(__file__).resolve().parent
+print(BASE_DIR)
 
 # Директория для сохранения билетов
-TICKET_DIRECTORY = Path('created')
+PDF_TICKET_DIRECTORY = os.path.join(BASE_DIR, 'created')
 A4 = (818, 1158)
 MULTIPLY = 0.33
 
+# Шаблон на фоне (путь через Path)
+TEMPLATE_JPG = os.path.join(BASE_DIR, 'templates', 'Макет_грамота_чисторг_2_смена_2025_818x1158.jpg')
 
-def draw_centered_string(p, x_center, y, text, font_name, font_size, colorRGB):
+# Шрифты (путь через Path)
+FONT_PATH_REGULAR = os.path.join(BASE_DIR, 'fonts', 'DejaVuSans.ttf')
+FONT_PATH_BOLD = os.path.join(BASE_DIR, 'fonts', 'DejaVuSans-Bold.ttf')
+
+
+def draw_centered_string(p, x_center, y, text, font_name, font_size, color_rgb):
     p.setFont(font_name, font_size)
     text_width = p.stringWidth(text, font_name, font_size)
-    p.setFillColorRGB(*colorRGB)
+    p.setFillColorRGB(*color_rgb)
     p.drawString(x_center - text_width / 2, y, text)
 
 
@@ -38,24 +47,22 @@ def read_excel_data(file_path: str):
 
 
 # Функция для генерации общего PDF
-def generate_pdf_from_excel(excel_path: str, out_filename: str):
-    if not os.path.exists(TICKET_DIRECTORY):
-        os.makedirs(TICKET_DIRECTORY)
+def generate_pdf_from_excel(excel_path: str, filename: str):
+    if not os.path.exists(PDF_TICKET_DIRECTORY):
+        os.makedirs(PDF_TICKET_DIRECTORY)
 
-    file_path = os.path.join(TICKET_DIRECTORY, out_filename)
+    file_path = os.path.join(PDF_TICKET_DIRECTORY, filename)
 
     # Регистрация шрифтов
-    font_path_regular = os.path.join('fonts', 'DejaVuSans.ttf')
-    font_path_bold = os.path.join('fonts', 'DejaVuSans-Bold.ttf')
-    pdfmetrics.registerFont(TTFont('DejaVuSans', font_path_regular))
-    pdfmetrics.registerFont(TTFont('DejaVuSans-Bold', font_path_bold))
+    pdfmetrics.registerFont(TTFont('DejaVuSans', FONT_PATH_REGULAR))
+    pdfmetrics.registerFont(TTFont('DejaVuSans-Bold', FONT_PATH_BOLD))
 
     # Чтение данных из Excel
     entries = read_excel_data(excel_path)
 
     p = canvas.Canvas(file_path, pagesize=A4)
     width, height = A4
-    template_image = ImageReader(os.path.join('templates', 'Макет_грамота_чисторг_818x1158.jpg'))
+    template_image = ImageReader(TEMPLATE_JPG)
 
     for squad_number, full_name in entries:
         # Рисуем фон
@@ -72,8 +79,7 @@ def generate_pdf_from_excel(excel_path: str, out_filename: str):
 
 
 if __name__ == "__main__":
-    # Укажи путь к Excel-файлу (можно передавать как аргумент или прописать напрямую)
+    # Укажи путь к Excel-файлу как аргумент
     excel_file = sys.argv[1]
     out_filename = sys.argv[2]
     result = generate_pdf_from_excel(excel_file, out_filename)
-
