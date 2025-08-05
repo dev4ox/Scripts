@@ -15,8 +15,6 @@ PDF_TICKET_DIRECTORY = os.path.join(BASE_DIR, 'created')
 A4 = (818, 1158)
 MULTIPLY = 0.33
 
-# Шаблон на фоне (путь через Path)
-TEMPLATE_JPG = os.path.join(BASE_DIR, 'templates', 'Макет_грамота_чисторг_2_смена_2025_818x1158.jpg')
 
 # Шрифты (путь через Path)
 FONT_PATH_REGULAR = os.path.join(BASE_DIR, 'fonts', 'DejaVuSans.ttf')
@@ -47,7 +45,7 @@ def read_excel_data(file_path: str):
 
 
 # Функция для генерации общего PDF
-def generate_pdf_from_excel(excel_path: str, filename: str):
+def generate_pdf_from_excel(excel_path: str, template_jpg: str, filename: str):
     if not os.path.exists(PDF_TICKET_DIRECTORY):
         os.makedirs(PDF_TICKET_DIRECTORY)
 
@@ -62,7 +60,7 @@ def generate_pdf_from_excel(excel_path: str, filename: str):
 
     p = canvas.Canvas(file_path, pagesize=A4)
     width, height = A4
-    template_image = ImageReader(TEMPLATE_JPG)
+    template_image = ImageReader(template_jpg)
 
     for squad_number, full_name in entries:
         # Рисуем фон
@@ -81,5 +79,6 @@ def generate_pdf_from_excel(excel_path: str, filename: str):
 if __name__ == "__main__":
     # Укажи путь к Excel-файлу как аргумент
     excel_file = sys.argv[1]
-    out_filename = sys.argv[2]
-    result = generate_pdf_from_excel(excel_file, out_filename)
+    template_path = sys.argv[2]
+    out_filename = sys.argv[3]
+    result = generate_pdf_from_excel(excel_file, template_path, out_filename)
