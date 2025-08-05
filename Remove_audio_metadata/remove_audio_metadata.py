@@ -9,7 +9,7 @@ def clear_metadata(path):
     try:
         audio = File(path, easy=False)
         if audio is None:
-            print(f"Unsupported format or corrupted file: {path}")
+            print(f"Неподдерживаемый формат файла: {path}")
             return
 
         # MP3 files: remove ID3 tags
@@ -17,30 +17,30 @@ def clear_metadata(path):
             try:
                 audio.delete()
                 audio.save()
-                print(f"Cleared tags: {path}")
+                print(f"Очищены теги: {path}")
             except Exception as e:
-                print(f"Error clearing MP3 tags for {path}: {e}")
+                print(f"Ошибка очистки тегов в MP3 {path}: {e}")
 
         # M4A files: remove MP4 tags
         elif isinstance(audio, MP4):
             try:
                 audio.tags.clear()
                 audio.save()
-                print(f"Cleared tags: {path}")
+                print(f"Очищенны теги: {path}")
             except Exception as e:
-                print(f"Error clearing MP4 tags for {path}: {e}")
+                print(f"Ошибка очистки тегов в MP4 {path}: {e}")
 
         else:
             # Generic remove all tags
             audio.delete()
             audio.save()
-            print(f"Cleared tags (generic): {path}")
+            print(f"Очищены теги (generic): {path}")
 
     except ID3NoHeaderError:
         # No ID3 header to remove
-        print(f"No ID3 header found for {path}")
+        print(f"ID3 header не найден в {path}")
     except Exception as e:
-        print(f"Failed to process {path}: {e}")
+        print(f"Ошибка обработки в {path}: {e}")
 
 if __name__ == "__main__":
     # Current directory
@@ -55,4 +55,4 @@ if __name__ == "__main__":
             filepath = os.path.join(folder, filename)
             clear_metadata(filepath)
 
-    print("Done clearing metadata for all audio files.")
+    print("Все метаданные в данной папке удалены.")

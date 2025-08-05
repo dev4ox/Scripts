@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Доступные мероприятия</h2>
+  <ul class="list-group">
+    {% for evt in events %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ evt }}
+        <a href="{{ url_for('upload', event=evt) }}" class="btn btn-primary btn-sm">Загрузить</a>
+      </li>
+    {% else %}
+      <li class="list-group-item">Мероприятия не найдены.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
