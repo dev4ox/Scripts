@@ -1,0 +1,17 @@
+{
+  "palette": {
+    "background": "#08080B",
+    "shadow": "#700B25",
+    "scarlet": "#E51D3B",
+    "light": "#FF6679",
+    "green": "#427A51"
+  },
+  "petals": 32,
+  "density": 1.0,
+  "particles": 72,
+  "rotation": 0.095,
+  "glow": 0.65,
+  "durations": [3, 3, 6, 3],
+  "greeting": "Пусть каждый день расцветает счастьем!",
+  "seed": 73
+}
