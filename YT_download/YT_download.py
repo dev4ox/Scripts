@@ -1,6 +1,9 @@
 import os
 import sys
 from yt_dlp import YoutubeDL
+import imageio_ffmpeg
+
+ffmpeg_path = imageio_ffmpeg.get_ffmpeg_exe()
 
 def list_formats(url):
     ydl_opts = {
@@ -51,7 +54,7 @@ def download_selected(url, video_id, audio_id, output_dir="YT_download/download"
         'format': format_string,
         'outtmpl': os.path.join(output_dir, '%(title)s.%(ext)s'),
         'merge_output_format': 'mp4',
-        'ffmpeg_location': 'C:/PortableApps/ffmpeg/bin',
+        'ffmpeg_location': ffmpeg_path,
         'postprocessors': [{
             'key': 'FFmpegVideoConvertor',
             'preferedformat': 'mp4',
